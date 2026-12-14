@@ -9,7 +9,15 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-app.use(cors());
+const allowedOrigins = [
+  "https://w3eng.github.io",
+  "http://localhost:5000",
+];
+
+app.use(cors({
+  origin: allowedOrigins,
+}));
+
 app.use(express.json());
 
 /* -------- POŁĄCZENIE Z MONGODB -------- */
