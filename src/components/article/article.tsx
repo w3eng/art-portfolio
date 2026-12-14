@@ -1,7 +1,7 @@
 import { useRef, useLayoutEffect } from "react";
 import { gsap } from "gsap";
 import { Link } from "react-router-dom";
-import Image12 from "../img/p/12.jpg"; // ✅ wmontowany obraz
+import Image12 from "../../pages/img/p/12.jpg"; // ✅ wmontowany obraz
 
 export const Article = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
