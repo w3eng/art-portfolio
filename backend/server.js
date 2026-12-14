@@ -23,12 +23,16 @@ mongoose.connect(process.env.MONGO_URI)
 app.post("/api/contact", async (req, res) => {
   const { name, email, message } = req.body;
 
-  if (!name || !email || !message) {
-    return res.status(400).json({
-      success: false,
-      message: "Wszystkie pola są wymagane.",
-    });
-  }
+ if (
+  !name?.trim() ||
+  !email?.trim() ||
+  !message?.trim()
+) {
+  return res.status(400).json({
+    success: false,
+    message: "Wszystkie pola są wymagane.",
+  });
+}
 
   try {
     const newMessage = new Message({
