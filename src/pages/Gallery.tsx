@@ -3,9 +3,9 @@ import { gsap } from "gsap";
 import { Link } from "react-router-dom";
 
 // Import obrazów
-import img1 from "../img/p/4.jpg";
+import img1 from "../img/p/44.jpg";
 import img2 from "../img/p/4.jpg";
-import img3 from "../img/p/4.jpg";
+import img3 from "../img/p/55.jpg";
 import img4 from "../img/p/3.jpg";
 import img5 from "../img/p/2.jpg";
 import img6 from "../img/p/1.jpg";
