@@ -88,6 +88,7 @@ const handleSubmit = async (e: React.FormEvent) => {
          required
           type="text"
           placeholder="Imię"
+          maxLength={80}
           value={name}
           onChange={(e) => setName(e.target.value)}
           className="px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-gray-500"
@@ -96,6 +97,7 @@ const handleSubmit = async (e: React.FormEvent) => {
         <input
          required
           type="email"
+          maxLength={120}
           placeholder="Email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
@@ -104,6 +106,7 @@ const handleSubmit = async (e: React.FormEvent) => {
 
         <textarea
          required
+         maxLength={3000}
           placeholder="Wiadomość"
           rows={5}
           value={message}

@@ -28,6 +28,16 @@ app.post("/api/contact", async (req, res) => {
   !email?.trim() ||
   !message?.trim()
 ) {
+  if (
+  name.length > 80 ||
+  email.length > 120 ||
+  message.length > 3000
+) {
+  return res.status(400).json({
+    success: false,
+    message: "Przekroczono maksymalną długość jednego z pól.",
+  });
+}
   return res.status(400).json({
     success: false,
     message: "Wszystkie pola są wymagane.",
