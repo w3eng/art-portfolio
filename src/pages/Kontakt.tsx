@@ -113,13 +113,13 @@ const handleSubmit = async (e: React.FormEvent) => {
 
         <button
           type="submit" disabled={loading}
-          className="mt-4 px-6 py-3 bg-gray-800 text-white rounded-xl hover:bg-gray-700 transition-all duration-300"
+          className="disabled:opacity-50 disabled:cursor-not-allowed mt-4 px-6 py-3 bg-gray-800 text-white rounded-xl hover:bg-gray-700 transition-all duration-300"
         >
           {loading ? "Wysyłanie..." : "Wyślij wiadomość"}
         </button>
       </form>
 {error && (
-  <p className="disabled:opacity-50 disabled:cursor-not-allowed text-red-600 text-center mb-6" role="alert">
+  <p className="text-red-600 text-center mb-6" role="alert">
     {error}
   </p>
 )}
