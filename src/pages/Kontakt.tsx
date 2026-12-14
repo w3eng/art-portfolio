@@ -2,12 +2,16 @@ import { useRef, useLayoutEffect, useState } from "react";
 import { gsap } from "gsap";
 import { Link } from "react-router-dom";
 
+
 export const Kontakt = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
 
   useLayoutEffect(() => {
     const el = sectionRef.current;
@@ -22,26 +26,52 @@ export const Kontakt = () => {
     );
   }, []);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
 
-    const response = await fetch("https://art-portfolio-fullstack.onrender.com/api/contact", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, email, message }),
-    });
+const handleSubmit = async (e: React.FormEvent) => {
+  e.preventDefault();
+
+  setError("");
+  setSuccess("");
+  setLoading(true);
+
+  try {
+    const response = await fetch(
+      "https://art-portfolio-fullstack.onrender.com/api/contact",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ name, email, message }),
+      }
+    );
 
     const data = await response.json();
 
-    if (data.success) {
-      alert("Wiadomość wysłana!");
-      setName("");
-      setEmail("");
-      setMessage("");
-    } else {
-      alert(data.message);
+    if (!response.ok || !data.success) {
+      throw new Error(data.message || "Nie udało się wysłać wiadomości.");
     }
-  };
+
+    setSuccess("Wiadomość została wysłana pomyślnie!");
+
+    setName("");
+    setEmail("");
+    setMessage("");
+
+  } catch (err) {
+    if (err instanceof Error) {
+      setError(err.message === "Failed to fetch"
+        ? "Nie można połączyć się z serwerem. Spróbuj ponownie później."
+        : err.message);
+    } else {
+      setError("Wystąpił nieoczekiwany błąd.");
+    }
+
+  } finally {
+    setLoading(false);
+  }
+};
+
 
   return (
     <section
@@ -55,6 +85,7 @@ export const Kontakt = () => {
       {/* FORMULARZ */}
       <form onSubmit={handleSubmit} className="fade-contact flex flex-col gap-6 mb-12">
         <input
+         required
           type="text"
           placeholder="Imię"
           value={name}
@@ -63,6 +94,7 @@ export const Kontakt = () => {
         />
 
         <input
+         required
           type="email"
           placeholder="Email"
           value={email}
@@ -71,6 +103,7 @@ export const Kontakt = () => {
         />
 
         <textarea
+         required
           placeholder="Wiadomość"
           rows={5}
           value={message}
@@ -79,12 +112,24 @@ export const Kontakt = () => {
         />
 
         <button
-          type="submit"
+          type="submit" disabled={loading}
           className="mt-4 px-6 py-3 bg-gray-800 text-white rounded-xl hover:bg-gray-700 transition-all duration-300"
         >
-          Wyślij wiadomość
+          {loading ? "Wysyłanie..." : "Wyślij wiadomość"}
         </button>
       </form>
+{error && (
+  <p className="disabled:opacity-50 disabled:cursor-not-allowed text-red-600 text-center mb-6" role="alert">
+    {error}
+  </p>
+)}
+
+{success && (
+  <p className="text-green-600 text-center mb-6" role="status">
+    {success}
+  </p>
+)}
+
 
       <div className="fade-contact text-center">
         <Link
