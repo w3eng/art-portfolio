@@ -3,12 +3,12 @@ import { gsap } from "gsap";
 import { Link } from "react-router-dom";
 
 // Import obrazów
-import img1 from "src/pages/img/p/44.jpg";
-import img2 from "src/pages/img/p/4.jpg";
-import img3 from "src/pages/img/p/55.jpg";
-import img4 from "src/pages/img/p/3.jpg";
-import img5 from "src/pages/img/p/2.jpg";
-import img6 from "src/pages/img/p/1.jpg";
+import img1 from "/src/pages/img/p/44.jpg";
+import img2 from "/src/pages/img/p/4.jpg";
+import img3 from "/src/pages/img/p/55.jpg";
+import img4 from "/src/pages/img/p/3.jpg";
+import img5 from "/src/pages/img/p/2.jpg";
+import img6 from "/src/pages/img/p/1.jpg";
 
 const images = [img1, img2, img3, img4, img5, img6];
 
