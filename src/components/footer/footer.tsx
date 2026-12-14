@@ -36,7 +36,7 @@ export const Footer = () => {
 
         {/* Dolna linia */}
         <div className="border-t border-gray-100 mt-16 pt-6 text-gray-100 text-sm">
-          © {new Date().getFullYear()} Pablo's Wszelkie prawa zastrzeżone.
+          Paweł Ziółkowski © {new Date().getFullYear()} Wszelkie prawa zastrzeżone.
         </div>
 
       </div>
