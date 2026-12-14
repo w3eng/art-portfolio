@@ -11,7 +11,7 @@ const PORT = process.env.PORT || 5000;
 
 const allowedOrigins = [
   "https://w3eng.github.io",
-  "http://localhost:5000",
+  "http://localhost:5173",
 ];
 
 app.use(cors({
@@ -28,35 +28,42 @@ mongoose.connect(process.env.MONGO_URI)
 
 /* -------- ROUTA KONTAKT -------- */
 
+
 app.post("/api/contact", async (req, res) => {
   const { name, email, message } = req.body;
 
- if (
-  !name?.trim() ||
-  !email?.trim() ||
-  !message?.trim()
-) {
+  // Sprawdzanie typów i pustych pól
   if (
-  name.length > 80 ||
-  email.length > 120 ||
-  message.length > 3000
-) {
-  return res.status(400).json({
-    success: false,
-    message: "Przekroczono maksymalną długość jednego z pól.",
-  });
-}
-  return res.status(400).json({
-    success: false,
-    message: "Wszystkie pola są wymagane.",
-  });
-}
+    typeof name !== "string" ||
+    typeof email !== "string" ||
+    typeof message !== "string" ||
+    !name.trim() ||
+    !email.trim() ||
+    !message.trim()
+  ) {
+    return res.status(400).json({
+      success: false,
+      message: "Wszystkie pola są wymagane.",
+    });
+  }
+
+  // Limity długości
+  if (
+    name.length > 80 ||
+    email.length > 120 ||
+    message.length > 3000
+  ) {
+    return res.status(400).json({
+      success: false,
+      message: "Przekroczono maksymalną długość jednego z pól.",
+    });
+  }
 
   try {
     const newMessage = new Message({
-      name,
-      email,
-      message,
+      name: name.trim(),
+      email: email.trim(),
+      message: message.trim(),
     });
 
     await newMessage.save();
@@ -68,12 +75,14 @@ app.post("/api/contact", async (req, res) => {
 
   } catch (error) {
     console.error(error);
+
     res.status(500).json({
       success: false,
       message: "Błąd zapisu do bazy.",
     });
   }
 });
+
 
 /* -------- START -------- */
 
