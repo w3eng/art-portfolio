@@ -1,7 +1,7 @@
 import { useRef, useLayoutEffect } from "react";
 import { gsap } from "gsap";
 import { Link } from "react-router-dom";
-
+import portret from "./img/p/image.jpg";
 export const O_mnie = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
 
@@ -63,7 +63,7 @@ export const O_mnie = () => {
         {/* PRAWA STRONA – Portret / obraz */}
         <div className="fade-about flex justify-center">
           <img
-            src="/src/pages/img/p/image.jpg"
+            src={portret}
             alt="Portret artysty"
             className="w-full md:max-w-md h-auto object-cover rounded-2xl shadow-lg"
           />
