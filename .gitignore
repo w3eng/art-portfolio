@@ -7,10 +7,16 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Dependencies and build output
 node_modules
+dist
 dist-ssr
 *.local
+
+# Secrets
 .env
+.env.*
+!.env.example
 
 # Editor directories and files
 .vscode/*
@@ -22,10 +28,3 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-
-node_modules
-frontend/node_modules
-backend/node_modules
-frontend/dist
-backend/.env
-.envart-portfolio-fullstack
