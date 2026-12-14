@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
-  base: '/art-portfolio-fullstack/',
+  base: '/art-portfolio/',
   build: {
     rollupOptions: {
       input: '/src/index.tsx',
