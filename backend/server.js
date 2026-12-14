@@ -3,16 +3,29 @@ import cors from "cors";
 import dotenv from "dotenv";
 import mongoose from "mongoose";
 import Message from "./models/Message.js";
+import { rateLimit } from "express-rate-limit";
 
 dotenv.config();
 
 const app = express();
+app.set("trust proxy", 1);
 const PORT = process.env.PORT || 5000;
 
 const allowedOrigins = [
   "https://w3eng.github.io",
   "http://localhost:5173",
 ];
+
+const contactLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minut
+  limit: 5,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    success: false,
+    message: "Zbyt wiele prób wysłania wiadomości. Spróbuj ponownie za 15 minut.",
+  },
+});
 
 app.use(cors({
   origin: allowedOrigins,
@@ -29,7 +42,7 @@ mongoose.connect(process.env.MONGO_URI)
 /* -------- ROUTA KONTAKT -------- */
 
 
-app.post("/api/contact", async (req, res) => {
+app.post("/api/contact", contactLimiter, async (req, res) => {
   const { name, email, message } = req.body;
 
   // Sprawdzanie typów i pustych pól
