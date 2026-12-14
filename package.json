@@ -1,6 +1,6 @@
 {
-  "homepage": "https://w3eng.github.io/art-portfolio-fullstack",
-  "name": "my-app2",
+  "homepage": "https://w3eng.github.io/art-portfolio",
+  "name": "art-portfolio",
   "private": true,
   "version": "0.0.0",
   "type": "module",
